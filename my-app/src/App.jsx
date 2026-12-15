@@ -25,6 +25,53 @@ function App() {
     },
   ];
 
+  const galleryItems = [
+    {
+      number: "01",
+      title: "Task Dashboard",
+      description:
+        "Get a clear overview of your tasks and daily activities.",
+      icon: "📊",
+      label: "Dashboard Preview",
+      color: "from-blue-500 to-indigo-600",
+    },
+    {
+      number: "02",
+      title: "Task Organization",
+      description:
+        "Keep your work organized with a simple task management view.",
+      icon: "📝",
+      label: "Task Management",
+      color: "from-indigo-500 to-purple-600",
+    },
+    {
+      number: "03",
+      title: "Progress Tracking",
+      description:
+        "Review your progress and stay on track with your goals.",
+      icon: "📈",
+      label: "Progress Overview",
+      color: "from-cyan-500 to-blue-600",
+    },
+    {
+      number: "04",
+      title: "Team Collaboration",
+      description:
+        "Keep your team connected and make working together easier.",
+      icon: "👥",
+      label: "Team Workspace",
+      color: "from-violet-500 to-indigo-600",
+    },
+  ];
+
+  const handleContactSubmit = (event) => {
+    event.preventDefault();
+    alert(
+      "Thank you for contacting TaskFlow! This is a demo form and is not connected to a message service yet."
+    );
+    event.target.reset();
+  };
+
   return (
     <div className="min-h-screen bg-white text-slate-800">
       {/* Navbar */}
@@ -36,9 +83,21 @@ function App() {
 
           {/* Desktop Navigation */}
           <div className="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
-            <a href="#home">Home</a>
-            <a href="#features">Features</a>
-            <a href="#about">About</a>
+            <a href="#home" className="transition hover:text-blue-600">
+              Home
+            </a>
+            <a href="#features" className="transition hover:text-blue-600">
+              Features
+            </a>
+            <a href="#about" className="transition hover:text-blue-600">
+              About
+            </a>
+            <a href="#gallery" className="transition hover:text-blue-600">
+              Gallery
+            </a>
+            <a href="#contact" className="transition hover:text-blue-600">
+              Contact
+            </a>
           </div>
 
           {/* Mobile Menu Button */}
@@ -51,7 +110,7 @@ function App() {
 
           <a
             href="#get-started"
-            className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+            className="hidden rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 sm:inline-block"
           >
             Get Started
           </a>
@@ -64,7 +123,7 @@ function App() {
           <a
             href="#home"
             onClick={() => setIsOpen(false)}
-            className="block py-3 text-slate-700"
+            className="block py-3 text-slate-700 transition hover:text-blue-600"
           >
             Home
           </a>
@@ -72,7 +131,7 @@ function App() {
           <a
             href="#features"
             onClick={() => setIsOpen(false)}
-            className="block py-3 text-slate-700"
+            className="block py-3 text-slate-700 transition hover:text-blue-600"
           >
             Features
           </a>
@@ -80,9 +139,25 @@ function App() {
           <a
             href="#about"
             onClick={() => setIsOpen(false)}
-            className="block py-3 text-slate-700"
+            className="block py-3 text-slate-700 transition hover:text-blue-600"
           >
             About
+          </a>
+
+          <a
+            href="#gallery"
+            onClick={() => setIsOpen(false)}
+            className="block py-3 text-slate-700 transition hover:text-blue-600"
+          >
+            Gallery
+          </a>
+
+          <a
+            href="#contact"
+            onClick={() => setIsOpen(false)}
+            className="block py-3 text-slate-700 transition hover:text-blue-600"
+          >
+            Contact
           </a>
         </div>
       )}
@@ -205,6 +280,93 @@ function App() {
         </div>
       </section>
 
+      {/* Gallery */}
+      <section id="gallery" className="bg-white px-6 py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="text-center">
+            <p className="font-semibold text-blue-600">
+              OUR GALLERY
+            </p>
+            <h2 className="mt-3 text-3xl font-bold text-slate-900 md:text-4xl">
+              Explore the TaskFlow experience
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl leading-7 text-slate-500">
+              Take a look at how TaskFlow helps you organize tasks,
+              track progress and work better every day.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {galleryItems.map((item) => (
+              <div
+                key={item.number}
+                className="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl"
+              >
+                <div
+                  className={`bg-gradient-to-br ${item.color} p-5`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-semibold text-white/80">
+                      {item.label}
+                    </span>
+                    <span className="text-sm font-bold text-white/80">
+                      {item.number}
+                    </span>
+                  </div>
+
+                  {/* Dashboard-style preview */}
+                  <div className="mt-5 rounded-xl bg-white p-4 shadow-lg">
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-2 w-2 rounded-full bg-red-400"></span>
+                      <span className="h-2 w-2 rounded-full bg-yellow-400"></span>
+                      <span className="h-2 w-2 rounded-full bg-green-400"></span>
+                    </div>
+
+                    <div className="mt-4 flex items-center gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-xl">
+                        {item.icon}
+                      </div>
+                      <div className="flex-1">
+                        <div className="h-2 w-20 rounded bg-slate-200"></div>
+                        <div className="mt-2 h-2 w-12 rounded bg-slate-100"></div>
+                      </div>
+                    </div>
+
+                    <div className="mt-5 space-y-3">
+                      <div className="flex items-center gap-2">
+                        <span className="h-4 w-4 rounded border border-blue-300 bg-blue-50"></span>
+                        <div className="h-2 flex-1 rounded bg-slate-200"></div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="h-4 w-4 rounded border border-blue-300 bg-blue-50"></span>
+                        <div className="h-2 w-3/4 rounded bg-slate-200"></div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="h-4 w-4 rounded border border-slate-200"></span>
+                        <div className="h-2 w-1/2 rounded bg-slate-100"></div>
+                      </div>
+                    </div>
+
+                    <div className="mt-5 h-2 overflow-hidden rounded-full bg-slate-100">
+                      <div className="h-full w-3/4 rounded-full bg-blue-500"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6">
+                  <h3 className="text-lg font-bold text-slate-800">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-500">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section id="get-started" className="px-6 py-20 text-center">
         <div className="mx-auto max-w-3xl">
@@ -215,11 +377,164 @@ function App() {
             Start building better habits and make your work more productive.
           </p>
           <a
-            href="#home"
+            href="#contact"
             className="mt-8 inline-block rounded-lg bg-blue-600 px-8 py-3.5 font-semibold text-white transition hover:bg-blue-700"
           >
             Let's Get Started →
           </a>
+        </div>
+      </section>
+
+      {/* Contact Us */}
+      <section id="contact" className="bg-slate-50 px-6 py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="text-center">
+            <p className="font-semibold text-blue-600">
+              GET IN TOUCH
+            </p>
+            <h2 className="mt-3 text-3xl font-bold text-slate-900 md:text-4xl">
+              Contact Us
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl leading-7 text-slate-500">
+              Have a question or want to know more about TaskFlow?
+              We'd love to hear from you.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-10 rounded-3xl bg-white p-6 shadow-sm md:grid-cols-5 md:p-10">
+            {/* Contact Information */}
+            <div className="rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 p-7 text-white md:col-span-2">
+              <h3 className="text-2xl font-bold">
+                Let's connect.
+              </h3>
+              <p className="mt-3 leading-7 text-blue-100">
+                Get in touch with the TaskFlow team. We're happy
+                to answer your questions.
+              </p>
+
+              <div className="mt-10 space-y-7">
+                <div className="flex items-start gap-4">
+                  <span className="text-2xl">📧</span>
+                  <div>
+                    <p className="text-sm text-blue-100">Email</p>
+                    <p className="mt-1 font-medium">
+                      hello@taskflow.example
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <span className="text-2xl">📞</span>
+                  <div>
+                    <p className="text-sm text-blue-100">Phone</p>
+                    <p className="mt-1 font-medium">
+                      +91 90000 12345
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <span className="text-2xl">📍</span>
+                  <div>
+                    <p className="text-sm text-blue-100">Location</p>
+                    <p className="mt-1 font-medium">
+                      TaskFlow Studio
+                      <br />
+                      Chennai, Tamil Nadu, India
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <p className="mt-10 border-t border-white/20 pt-5 text-xs leading-5 text-blue-100">
+                Sample contact information for demonstration purposes.
+              </p>
+            </div>
+
+            {/* Contact Form */}
+            <form
+              onSubmit={handleContactSubmit}
+              className="space-y-5 md:col-span-3"
+            >
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="mb-2 block text-sm font-semibold text-slate-700"
+                  >
+                    Your Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    placeholder="Enter your name"
+                    required
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="mb-2 block text-sm font-semibold text-slate-700"
+                  >
+                    Email Address
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    placeholder="Enter your email"
+                    required
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-subject"
+                  className="mb-2 block text-sm font-semibold text-slate-700"
+                >
+                  Subject
+                </label>
+                <input
+                  id="contact-subject"
+                  type="text"
+                  placeholder="What is this regarding?"
+                  required
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  className="mb-2 block text-sm font-semibold text-slate-700"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows="5"
+                  placeholder="Write your message here..."
+                  required
+                  className="w-full resize-none rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                className="rounded-lg bg-blue-600 px-8 py-3.5 font-semibold text-white shadow-md shadow-blue-100 transition hover:-translate-y-0.5 hover:bg-blue-700"
+              >
+                Send Message →
+              </button>
+
+              <p className="text-xs leading-5 text-slate-400">
+                Demo form: message delivery is not connected to an email
+                or backend service yet.
+              </p>
+            </form>
+          </div>
         </div>
       </section>
 
